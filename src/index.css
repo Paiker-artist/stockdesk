@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 32 14% 92%;
+    --foreground: 210 18% 16%;
+
+    --card: 40 40% 98%;
+    --card-foreground: 210 18% 16%;
+
+    --popover: 40 40% 98%;
+    --popover-foreground: 210 18% 16%;
+
+    --primary: 18 58% 36%;
+    --primary-foreground: 40 40% 98%;
+
+    --secondary: 28 18% 88%;
+    --secondary-foreground: 210 18% 20%;
+
+    --muted: 30 12% 88%;
+    --muted-foreground: 210 8% 40%;
+
+    --accent: 200 16% 32%;
+    --accent-foreground: 40 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 28 12% 78%;
+    --input: 28 12% 78%;
+    --ring: 18 58% 36%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 215 28% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 215 25% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 215 25% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 215 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 20% 18%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 215 20% 18%;
+    --muted-foreground: 215 15% 60%;
+
+    --accent: 172 66% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 215 100% 50%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Barlow', sans-serif;
+    background-color: hsl(var(--background));
+    background-image:
+      linear-gradient(hsl(210 12% 55% / 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(210 12% 55% / 0.12) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: none;
+  }
+
+  html, body {
+    overflow-y: auto;
+    height: 100%;
+  }
+
+  /* PWA safe area */
+  html {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  html.is-native {
+    padding-top: max(env(safe-area-inset-top), 12px);
+  }
+
+  html.is-native [data-sonner-toaster][data-y-position="top"] {
+    top: max(env(safe-area-inset-top), 36px) !important;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+h1, h2, .shop-title {
+  font-family: 'Barlow Condensed', 'Barlow', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.urdu {
+  display: block;
+  font-family: 'Noto Naskh Arabic', 'Urdu Typesetting', 'Tahoma', serif;
+  line-height: 1.8;
+}
+
+.urdu-inline {
+  display: inline;
+  line-height: inherit;
+}
+
+.invoice-note-en,
+.invoice-note-ur {
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+
+.invoice-note-en {
+  font-size: 9px;
+}
+
+.invoice-note-ur {
+  margin-top: 2px;
+  font-size: 9.5px;
+  line-height: 1.35 !important;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 8mm;
+  }
+
+  html, body {
+    background: white !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  #root,
+  nav,
+  .print-hide {
+    display: none !important;
+  }
+
+  .invoice-print-root {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: white !important;
+    padding: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  .invoice-print-root > div {
+    max-height: none !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .invoice-sheet {
+    box-shadow: none !important;
+  }
+}
