@@ -13,7 +13,7 @@ Money is **Rs (PKR)**. Labels are basic English.
 
 ## PC, no internet
 
-**Windows:** double-click `Start-Stockdesk.bat`. Node.js is required ([nodejs.org](https://nodejs.org)). Keep the black window open. Chrome opens `http://127.0.0.1:4173`.
+**Windows (shop PC with nothing installed):** copy the folder onto the computer, then double-click `Start-Stockdesk.bat`. First run needs internet. If Windows asks for permission, click **Yes**. The script installs Node.js, downloads shop files, then opens `http://127.0.0.1:4173`. Keep the black window open. Later runs work without internet.
 
 **Linux / Mac:**
 
